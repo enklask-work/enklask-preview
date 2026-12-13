@@ -1,6 +1,6 @@
 # enklask preview page
 
-The "coming soon" page for enklask, served by GitHub Pages from the root of `main`: https://enklask-work.github.io/enklask-preview/
+The "coming soon" page for enklask, served by GitHub Pages from the root of `main`: https://enklask.work/
 
 Plain HTML and CSS plus one small script for the slide-ins (`assets/reveal.js`), no build step, no tracking. Edit and push; after changing the CSS or script, raise the `?v=` number in `index.html` so browsers fetch the new file. Animations are off for visitors who ask for reduced motion.
 
