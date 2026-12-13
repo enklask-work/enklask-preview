@@ -1,0 +1,5 @@
+# GitHub Pages serves everything committed here: keep private and working files out
+email/
+.env*
+.claude/
+.vscode/

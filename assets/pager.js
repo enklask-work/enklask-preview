@@ -84,7 +84,7 @@
   let last = 0;
   let size = 0;
   addEventListener('wheel', (e) => {
-    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (root.classList.contains('signing-up') || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const by = Math.sign(e.deltaY);
     const fresh = e.timeStamp - last > 200 || Math.abs(e.deltaY) > size * 1.5;
     last = e.timeStamp;
@@ -95,7 +95,7 @@
   }, { passive: false });
 
   addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
+    if (root.classList.contains('signing-up') || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select')) return;
     if (e.key === ' ' && e.target.closest('button, a')) return;
     const by = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (!by || (heading === null && overflows(by))) return;

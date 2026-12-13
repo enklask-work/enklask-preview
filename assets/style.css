@@ -68,6 +68,39 @@ html { scroll-snap-type: y mandatory; }
 .end .lead { margin: 1rem auto 0; }
 .end .cta { background: var(--gold); color: var(--indigo); overflow-wrap: anywhere; }
 footer { font-size: .85rem; color: #b4b6ce; }
+footer a { display: block; margin-top: .5rem; color: inherit; }
+
+.ask { margin-top: 1.5rem; }
+.ask a { color: #fff; }
+
+/* The sign-up modal */
+html.signing-up { overflow: hidden; }
+.scrim { position: fixed; inset: 0; z-index: 2; background: rgba(20, 20, 50, .65); }
+.scrim[hidden] { display: none; }
+.signup { position: fixed; inset: 0; z-index: 3; margin: auto; width: min(26rem, 100% - 2rem); height: fit-content; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 1rem; padding: 2rem 1.5rem 1.5rem; background: #fff; color: var(--text); text-align: left; box-shadow: 0 1.5rem 4rem rgba(20, 20, 50, .4); }
+.signup h2 { font-size: 1.6rem; margin: 0 2rem .75rem 0; animation: none; }
+.signup form { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.25rem; }
+.signup form[hidden] { display: none; }
+.signup label { font-weight: 700; margin-bottom: -.25rem; }
+.signup label.consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; margin: 0; cursor: pointer; }
+.signup .consent input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .15rem; accent-color: var(--indigo); }
+.signup input[type="email"] { width: 100%; font: inherit; font-size: 1.05rem; color: var(--text); border: 2px solid #c6c8d6; border-radius: .75rem; padding: .7rem .9rem; }
+.signup [type="submit"] { font: inherit; font-weight: 700; font-size: 1.1rem; color: #fff; background: var(--indigo); border: 0; border-radius: .75rem; padding: .85rem 1.25rem; cursor: pointer; }
+.signup [type="submit"]:disabled { opacity: .6; cursor: progress; }
+.signup .captcha { min-height: 78px; }
+.signup .close { position: absolute; top: .5rem; right: .5rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--muted); font: 1.8rem/1 system-ui, sans-serif; cursor: pointer; }
+.signup :focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; }
+.signup .status { margin-top: .75rem; font-weight: 500; }
+.signup .status:empty { margin: 0; }
+.signup .status.error { color: #a4262c; }
+.signup .note { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+
+/* The privacy notice */
+.legal { max-width: 44rem; padding-block: 2rem 4rem; }
+.legal h1 { font-size: 2.25rem; animation: none; }
+.legal h2 { font-size: 1.35rem; margin-top: 2rem; }
+.legal p, .legal ul { margin-bottom: .75rem; }
+.legal ul { padding-left: 1.25rem; }
 
 .pager { position: fixed; right: 1rem; bottom: 1rem; z-index: 1; display: flex; gap: .5rem; }
 .pager button { width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--indigo); background: #fff; color: var(--indigo); font: 700 1.3rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 .4rem 1rem rgba(20, 20, 50, .28); transition: opacity .3s, translate .2s; }
