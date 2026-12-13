@@ -15,17 +15,13 @@ a:focus-visible { outline: 3px solid var(--steel); outline-offset: 3px; }
 .toplink { font-weight: 500; text-decoration: none; }
 .toplink:hover { text-decoration: underline; }
 
-.hero { padding-block: 2.5rem 3rem; }
-.soon, .num { display: inline-block; background: var(--gold); color: var(--indigo); font-weight: 700; border-radius: 2rem; padding: .2rem .9rem; margin-bottom: 1.25rem; }
-.eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+.eyebrow { font-size: .95rem; font-weight: 500; color: var(--muted); }
 h1, h2 { color: var(--indigo); letter-spacing: -.025em; text-wrap: balance; }
 h1 { font-size: clamp(2.6rem, 8.5vw, 4.75rem); line-height: 1.02; margin-block: 1rem 1.5rem; }
 h2 { font-size: clamp(1.9rem, 4.6vw, 2.75rem); line-height: 1.1; margin-bottom: 1rem; }
 h3 { font-size: 1.5rem; line-height: 1.2; margin-bottom: .75rem; color: var(--indigo); }
-.lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40rem; }
+.lead { text-wrap: balance; font-size: clamp(1.1rem, 2.2vw, 1.3rem); max-width: 40rem; }
 
-.pills { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
-.pills li { border: 1px solid rgba(47, 48, 97, .35); border-radius: 2rem; padding: .35rem 1rem; color: var(--indigo); font-weight: 500; font-size: .95rem; }
 .cta { display: inline-block; margin-top: 2rem; background: var(--indigo); color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; border-radius: .75rem; padding: .85rem 1.75rem; }
 .cta:hover { filter: brightness(1.15); }
 
@@ -34,6 +30,20 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
 .shot { width: 100%; border-radius: .75rem; background: #fff; box-shadow: 0 .75rem 2.5rem rgba(47, 48, 97, .2), 0 0 0 1px rgba(47, 48, 97, .12); }
 
 .step { padding-block: 3.5rem; }
+.step > .eyebrow { margin-bottom: .75rem; }
+
+/* The first screen: one call to action, as tall as the window */
+.cover { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--indigo); color: #e8e9f2; }
+.cover .wrap { width: 100%; }
+.cover .brand, .cover h1, .cover .toplink { color: #fff; }
+.cover a:focus-visible { outline-color: var(--gold); }
+.pitch { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-block: 2rem; }
+.pitch .eyebrow { color: var(--gold); }
+.pitch h1 { font-size: clamp(2.75rem, min(10vw, 13vh), 6.5rem); }
+.cover .cta { background: var(--gold); color: var(--indigo); font-size: clamp(1.15rem, 2.5vw, 1.4rem); padding: 1.1rem 2.5rem; }
+.more { align-self: center; padding: 1.25rem; color: #b4b6ce; text-decoration: none; font-size: .95rem; }
+.more:hover { color: #fff; }
+#tour { padding-top: 5rem; }
 .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; margin-top: 3rem; }
 
 .dark { background: var(--indigo); color: #e8e9f2; margin-top: 2rem; }
@@ -73,17 +83,15 @@ main { overflow-x: clip; }
   .end .brand.reveal:not(.in) .mark rect { translate: -90px 0; }
 
   .toplink { animation: rise .6s .2s both; }
-  .soon { animation: pop .5s .15s cubic-bezier(.3, 1.8, .5, 1) both; }
-  .eyebrow { animation: slide .7s .25s both; }
-  h1 { animation: slide .8s .35s cubic-bezier(.2, .8, .2, 1) both; }
-  .hero .lead { animation: rise .7s .55s both; }
-  .pills li { animation: pop .45s .7s cubic-bezier(.3, 1.6, .5, 1) both; }
-  .pills li:nth-child(2) { animation-delay: .8s; }
-  .pills li:nth-child(3) { animation-delay: .9s; }
-  .pills li:nth-child(4) { animation-delay: 1s; }
-  .hero .cta { animation: rise .6s 1.05s both; }
-  .hero figure { animation: lift 1s .9s cubic-bezier(.2, .8, .2, 1) both; }
-
+  .pitch .lead { animation: rise .7s .55s both; }
+  .pitch .cta { animation: pop .6s .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .more { animation: rise .6s 1.2s both; }
+  .more span { display: inline-block; animation: nudge 1.6s 2s ease-in-out infinite; }
+  @keyframes nudge { 50% { translate: 0 .35rem; } }
+  html { scroll-behavior: smooth; }
+  .pitch .eyebrow { animation: rise .6s .25s both; }
+  h1 { animation: rise .8s .35s cubic-bezier(.2, .8, .2, 1) both; }
+  
   .reveal { opacity: 0; transition: opacity .7s ease, translate .8s cubic-bezier(.2, .8, .2, 1), scale .6s cubic-bezier(.3, 1.6, .5, 1); }
   .from-up { translate: 0 2.5rem; }
   .from-left { translate: -6rem 0; }

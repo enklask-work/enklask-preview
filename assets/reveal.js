@@ -4,8 +4,7 @@
 
   // selector, direction it comes from
   const groups = [
-    ['.step > .num', 'pop'],
-    ['.step > h2, .step > .lead', 'up'],
+    ['.step > .eyebrow, .step > h2, .step > .lead', 'up'],
     ['.step:nth-of-type(odd) > figure', 'left'],
     ['.step:nth-of-type(even) > figure, .dark figure', 'right'],
     ['.split > .shot', 'left'],
