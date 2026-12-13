@@ -53,3 +53,44 @@ footer { font-size: .85rem; color: #b4b6ce; padding-block: 2rem; }
 @media (max-width: 40rem) {
   .split, .cards { grid-template-columns: 1fr; }
 }
+
+/* Animation */
+main { overflow-x: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; translate: 0 1.75rem; } }
+  @keyframes slide { from { opacity: 0; translate: -3.5rem 0; } }
+  @keyframes pop { from { opacity: 0; scale: .5; } }
+  @keyframes lift { from { opacity: 0; translate: 0 5rem; scale: .94; } }
+  @keyframes bar { from { opacity: 0; translate: -90px 0; } }
+
+  .mark rect { animation: bar .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .mark rect:nth-child(2) { animation-delay: .1s; }
+  .mark rect:nth-child(3) { animation-delay: .2s; }
+  .mark rect:nth-child(4) { animation: pop .5s .55s cubic-bezier(.3, 1.8, .5, 1) both; transform-box: fill-box; transform-origin: center; }
+  .end .mark rect { animation: none; }
+  .end .brand:not(.reveal) .mark rect { transition: translate .6s; }
+  .end .brand.reveal:not(.in) .mark rect { translate: -90px 0; }
+
+  .toplink { animation: rise .6s .2s both; }
+  .soon { animation: pop .5s .15s cubic-bezier(.3, 1.8, .5, 1) both; }
+  .eyebrow { animation: slide .7s .25s both; }
+  h1 { animation: slide .8s .35s cubic-bezier(.2, .8, .2, 1) both; }
+  .hero .lead { animation: rise .7s .55s both; }
+  .pills li { animation: pop .45s .7s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .pills li:nth-child(2) { animation-delay: .8s; }
+  .pills li:nth-child(3) { animation-delay: .9s; }
+  .pills li:nth-child(4) { animation-delay: 1s; }
+  .hero .cta { animation: rise .6s 1.05s both; }
+  .hero figure { animation: lift 1s .9s cubic-bezier(.2, .8, .2, 1) both; }
+
+  .reveal { opacity: 0; transition: opacity .7s ease, translate .8s cubic-bezier(.2, .8, .2, 1), scale .6s cubic-bezier(.3, 1.6, .5, 1); }
+  .from-up { translate: 0 2.5rem; }
+  .from-left { translate: -6rem 0; }
+  .from-right { translate: 6rem 0; }
+  .from-pop { scale: .4; }
+  .reveal.in { opacity: 1; translate: none; scale: 1; }
+
+  .cta { transition: translate .2s, box-shadow .2s, filter .2s; }
+  .cta:hover { translate: 0 -3px; box-shadow: 0 .6rem 1.4rem rgba(20, 20, 50, .28); }
+}
